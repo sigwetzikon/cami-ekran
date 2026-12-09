@@ -53,6 +53,7 @@ const SLIDES = [
 ];
 
 const stage = document.getElementById("stage");
+const START = Date.now();
 if (window.pdfjsLib) {
   pdfjsLib.GlobalWorkerOptions.workerSrc =
     "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -114,8 +115,8 @@ function makeSlide(item){
     i = (i + 1) % els.length;
     els[last].classList.remove("on");
     els[i].classList.add("on");
-    // tam tur bitince güncellemeleri almak için yenile
-    if (i === 0 && last !== 0){ setTimeout(() => location.reload(), 2000); return; }
+    // tam tur bitince güncellemeleri almak için yenile (3 saatte bir)
+    if (i === 0 && last !== 0 && Date.now() - START > 3*60*60*1000){ setTimeout(() => location.reload(), 1500); return; }
     schedule();
   }
   function schedule(){ setTimeout(next, (items[i].sec || 20) * 1000); }
